@@ -65,6 +65,18 @@
     code {
       @apply bg-neutral-200 dark:bg-neutral-800 p-0.5 rounded font-mono;
     }
+
+    table {
+      @apply w-full border-collapse my-8 text-sm text-left;
+    }
+
+    th {
+      @apply border border-gray-700 bg-gray-100 dark:bg-gray-900 px-4 py-3 font-semibold dark:text-white tracking-wide;
+    }
+
+    td {
+      @apply border border-gray-700 px-4 py-3 align-top dark:text-gray-300;
+    }
   </style>
   <!-- END: Custom Styles -->
 </head>
@@ -92,7 +104,7 @@
       description="Модернизиране на QA процесите чрез автоматизация директно в браузъра."
       href="javascript:document.getElementById('01-introduction-to-automated-testing').showModal();"
       cta="Прочети повече"
-      class=""
+      class="xl:col-span-2"
   >
     <svg slot="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -121,6 +133,15 @@
 
     <div slot="background"
          class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
+  </bento-card>
+
+  <bento-card
+      name="Cypress, Selenium и Playwright"
+      description="Избор на правилния инструмент спрямо нуждите на проекта и екипа."
+      href="javascript:document.getElementById('03-cypress-selenium-and-playwright').showModal();"
+      cta="Прочети повече"
+      class="xl:row-span-2"
+  >
   </bento-card>
 </bento-grid>
 
@@ -192,7 +213,7 @@
   <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
     <header>
       <h2 id="02-technical-architecture-of-cypress-title">Технически архитектура на Cypress</h2>
-      <p id="02-technical-architecture-of-cypress-descriptin">
+      <p id="02-technical-architecture-of-cypress-description">
         Хибриден модел и изпълнение в реално време без мрежова латентност.
       </p>
     </header>
@@ -276,6 +297,149 @@
         дебъгване на JavaScript кода на теста и приложението едновременно.
       </li>
     </ul>
+  </div>
+</dialog>
+
+
+<!-- 03. Cypress, Selenium and Playwright -->
+<dialog id="03-cypress-selenium-and-playwright" class="dialog"
+        aria-labelledby="03-cypress-selenium-and-playwright-title"
+        aria-describedby="03-cypress-selenium-and-playwright-description"
+>
+  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+    <header>
+      <h2 id="03-cypress-selenium-and-playwright-title">Cypress, Selenium и Playwright</h2>
+      <p id="03-cypress-selenium-and-playwright-description">
+        Избор на правилния инструмент спрямо нуждите на проекта и екипа.
+      </p>
+    </header>
+
+    <p>
+      Изборът на правилния инструмент за автоматизация е критично решение, което зависи от
+      спецификите на проекта, технологичния стек и опита на екипа. Към 2025 година, трите основни
+      конкурента на пазара са Selenium, Cypress и Playwright. Всеки от тях има своите силни и слаби
+      страни.
+    </p>
+
+    <table>
+      <caption>
+        Таблица 1. Сравнение на водещи инструменти за E2E тестване
+      </caption>
+
+      <thead>
+      <tr>
+        <th>Характеристика</th>
+        <th>Selenium WebDriver</th>
+        <th>Cypress</th>
+        <th>Playwright</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><strong>Архитектура</strong></td>
+        <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер за
+          всеки браузър.
+        </td>
+        <td class="bg-positive">В браузъра (In-process) + Node.js бекенд. Директен достъп до DOM.
+        </td>
+        <td class="bg-positive">WebSocket комуникация (Chrome DevTools Protocol). Единен API за
+          всички браузъри.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Езици за писане</strong></td>
+        <td class="bg-positive">Java, C#, Python, Ruby, JavaScript, Kotlin.</td>
+        <td class="bg-negative">JavaScript, TypeScript. (Ограничен до езиците на уеб фронтенда).
+        </td>
+        <td class="bg-positive">JavaScript, TypeScript, Python, Java, C#.</td>
+      </tr>
+      <tr>
+        <td><strong>Поддръжка на браузъри</strong></td>
+        <td class="bg-positive">Всички основни браузъри, включително стари версии на IE и Safari.
+        </td>
+        <td class="bg-neutral">Chrome, Firefox, Edge, Electron. Експериментална поддръжка за WebKit
+          (Safari).
+        </td>
+        <td class="bg-positive">Chromium (Chrome, Edge), WebKit (Safari), Firefox. Всички рендиращи
+          машини.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Скорост на изпълнение</strong></td>
+        <td class="bg-negative">По-бавно поради мрежовата комуникация (overhead) между тест и
+          драйвер.
+        </td>
+        <td class="bg-positive">Много бързо локално изпълнение поради липсата на мрежов лаг към
+          драйвера.
+        </td>
+        <td class="bg-positive">Изключително бързо, поддържа паралелно изпълнение на ниво процес.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Стабилност (Flakiness)</strong></td>
+        <td class="bg-negative">Склонност към нестабилност. Изисква ръчно управление на
+          изчакванията.
+        </td>
+        <td class="bg-positive">Висока стабилност благодарение на вграденото автоматично
+          изчакване.
+        </td>
+        <td class="bg-positive">Висока стабилност с автоматично изчакване и изолирани контексти.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Мулти-таб/ Мулти-прозорец</strong></td>
+        <td class="bg-positive">Пълна поддръжка. Може да управлява множество прозорци.</td>
+        <td class="bg-negative">Не се поддържа (архитектурно ограничение). Тестът е ограничен до
+          един таб.
+        </td>
+        <td class="bg-positive">Пълна поддръжка чрез <code>BrowserContexts</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Мрежово прихващане</strong></td>
+        <td class="bg-negative">Ограничено, често изисква допълнителни прокси инструменти.</td>
+        <td class="bg-positive">Пълно и мощно вградено API (<code>cy.intercept</code>).</td>
+        <td class="bg-positive">Пълно и мощно вградено API за мрежов контрол.</td>
+      </tr>
+      <tr>
+        <td><strong>Инсталация и настройка</strong></td>
+        <td class="bg-negative">Сложна. Изисква управление на драйвери и съвместимост на версиите.
+        </td>
+        <td class="bg-positive">Лесна. Инсталира се с една команда (<code>npm install cypress</code>)
+          и включва всичко необходимо.
+        </td>
+        <td class="bg-positive">Лесна. Инсталира браузърите автоматично (<code>npx playwright
+          install</code>).
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h3>Selenium: Ветеранът</h3>
+    <p>
+      Selenium остава незаменим за проекти, които изискват тестване на legacy системи, специфични
+      стари браузъри или комплексни сценарии, включващи множество прозорци и нативни мобилни
+      приложения (чрез Appium). Неговата гъвкавост по отношение на езиците за програмиране го прави
+      предпочитан избор за QA екипи, които пишат на Java или C#.
+    </p>
+
+    <h3>Playwright: Модерният конкурент</h3>
+    <p>
+      Playwright, разработен от Microsoft, се позиционира като наследник на Puppeteer, но с
+      поддръжка за всички браузъри. Той предлага скоростта и надеждността на модерните инструменти,
+      като същевременно поддържа множество езици и сценарии с много табове, които са слабост на
+      Cypress. Playwright е силен избор за сложни крос-браузърни тестове, включително Safari
+      (WebKit).
+    </p>
+
+    <h3>Cypress: Любимецът на разработчиците</h3>
+    <p>
+      Cypress печели със своето потребителско преживяване (DX). Той е проектиран да бъде лесен за
+      научаване от фронтенд разработчиците, които вече познават JavaScript. Вградените инструменти
+      за дебъгване, "Time Travel" функционалността и лесната интеграция с CI/CD го правят идеален за
+      модерни уеб приложения. Ограничението му да работи само в един таб се разглежда от създателите
+      му като насърчаване на добри практики за тестване – фокусиране върху функционалността, а не
+      върху поведението на браузъра.
+    </p>
   </div>
 </dialog>
 

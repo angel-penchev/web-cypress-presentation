@@ -16,3 +16,19 @@
 }
 
 /* END: Theme Transition: Circular Reveal Animation */
+
+/* START: Table */
+.bg-positive {
+  background-color: rgba(76, 175, 80, 0.15); /* Light Green */
+}
+.bg-negative {
+  background-color: rgba(244, 67, 54, 0.15); /* Light Red */
+}
+.bg-neutral {
+  background-color: rgba(158, 158, 158, 0.1); /* Light Gray */
+}
+
+caption {
+  caption-side: bottom;
+}
+/* END: Table */

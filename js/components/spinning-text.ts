@@ -142,7 +142,7 @@ export class SpinningTextElement extends HTMLElement {
           span.className = 'char unveiled';
 
           const unveiledChars = (span.getRootNode() as HTMLElement).querySelectorAll('.char.unveiled');
-          if (unveiledChars.length >= 8) {
+          if (unveiledChars.length >= 6) {
             console.log('lmao');
             globalThis.location.href = 'https://youtu.be/xvFZjo5PgG0';
           }
