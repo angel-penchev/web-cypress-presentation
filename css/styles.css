@@ -1,0 +1,17 @@
+/* START: Theme Transition: Circular Reveal Animation */
+
+/* Disable default fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Ensure the new view sits on top so the circle expands over the old view */
+::view-transition-new(root) {
+  z-index: 9999;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+/* END: Theme Transition: Circular Reveal Animation */

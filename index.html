@@ -21,16 +21,35 @@
   <!-- END: Basecoat CSS -->
 
   <!-- START: Components -->
-  <script type="module" src="./js/components/bento-grid.ts" defer></script>
+  <script type="module" src="./js/components/animated-theme-toggle.ts" defer></script>
   <script type="module" src="./js/components/bento-card.ts" defer></script>
+  <script type="module" src="./js/components/bento-grid.ts" defer></script>
   <!-- END: Components -->
+
+  <!-- START: Tailwind Dark Mode Configuration -->
+  <style type="text/tailwindcss">
+    /* This overrides the default media-query based dark mode
+       to look for the ".dark" class instead */
+    @variant dark (&:where(.dark, .dark *));
+  </style>
+  <script>
+    // Check if user has a saved preference OR if the system is dark
+    if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  </script>
+  <!-- END: Tailwind Dark Mode Configuration -->
 </head>
 <body class="bg-white dark:bg-black max-w-[1720px] mx-auto">
 
 <bento-grid class="relative w-full p-4">
   <div class="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
-    <img src="img/cypress.svg" alt="Cypress Logo"
-         class="w-48 h-48 pointer-events-none select-none"/>
+    <animated-theme-toggler class="my-toggler" duration="500">
+      <img src="img/cypress.svg" alt="Cypress Logo"
+           class="w-48 h-48 pointer-events-none select-none"/>
+    </animated-theme-toggler>
   </div>
 
   <bento-card
