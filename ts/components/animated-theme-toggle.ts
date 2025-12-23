@@ -74,14 +74,14 @@ class AnimatedThemeToggler extends HTMLElement {
       return;
     }
 
-    // 1. Start the transition
+    // Start the transition
     const transition = document.startViewTransition(() => {
       this._updateThemeSystem(isDark);
     });
 
     await transition.ready;
 
-    // 2. Calculate Geometry
+    // Calculate Geometry
     const rect = this.button.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -91,7 +91,7 @@ class AnimatedThemeToggler extends HTMLElement {
         Math.max(y, window.innerHeight - y)
     );
 
-    // 3. Animate the circular clip path
+    // Animate the circular clip path
     document.documentElement.animate(
         {
           clipPath: [

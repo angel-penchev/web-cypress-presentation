@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "js-build": "tsc ts/*.ts ts/**/*.ts --outDir js --module esnext --target es2022 --declaration false --sourceMap false"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

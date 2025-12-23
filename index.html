@@ -21,10 +21,10 @@
   <!-- END: Basecoat CSS -->
 
   <!-- START: Components -->
-  <script type="module" src="./js/components/animated-theme-toggle.ts" defer></script>
-  <script type="module" src="./js/components/bento-card.ts" defer></script>
-  <script type="module" src="./js/components/bento-grid.ts" defer></script>
-  <script type="module" src="./js/components/spinning-text.ts"></script>
+  <script src="js/components/animated-theme-toggle.js" defer></script>
+  <script src="js/components/bento-card.js" defer></script>
+  <script src="js/components/bento-grid.js" defer></script>
+  <script src="js/components/spinning-text.js" defer></script>
   <!-- END: Components -->
 
   <!-- START: Tailwind Dark Mode Configuration -->
@@ -42,7 +42,6 @@
     }
   </script>
   <!-- END: Tailwind Dark Mode Configuration -->
-
 
   <!-- START: Custom Styles -->
   <style type="text/tailwindcss">
@@ -83,7 +82,8 @@
 <body class="bg-white dark:bg-black max-w-[1720px] mx-auto">
 
 <bento-grid class="relative w-full p-4">
-  <div class="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
+  <div
+      class=" justify-center items-center flex w-full md:w-auto h-full md:h-auto md:absolute z-10 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 ">
     <div class="relative w-64 h-64">
       <animated-theme-toggler class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
                               duration="500">
@@ -151,7 +151,7 @@
         aria-describedby="01-introduction-to-automated-testing-description"
 >
   <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
-    <header>
+    <header class="flex min-h-48 justify-center">
       <h2 id="01-introduction-to-automated-testing-title">Въведение в автоматизираното тестване</h2>
       <p id="01-introduction-to-automated-testing-description">
         Модернизиране на QA процесите чрез автоматизация директно в браузъра.
@@ -211,7 +211,7 @@
         aria-describedby="02-technical-architecture-of-cypress-description"
 >
   <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
-    <header>
+    <header class="flex min-h-48 justify-center">
       <h2 id="02-technical-architecture-of-cypress-title">Технически архитектура на Cypress</h2>
       <p id="02-technical-architecture-of-cypress-description">
         Хибриден модел и изпълнение в реално време без мрежова латентност.
@@ -307,7 +307,7 @@
         aria-describedby="03-cypress-selenium-and-playwright-description"
 >
   <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
-    <header>
+    <header class="flex min-h-48 justify-center">
       <h2 id="03-cypress-selenium-and-playwright-title">Cypress, Selenium и Playwright</h2>
       <p id="03-cypress-selenium-and-playwright-description">
         Избор на правилния инструмент спрямо нуждите на проекта и екипа.
@@ -337,7 +337,8 @@
       <tbody>
       <tr>
         <td><strong>Архитектура</strong></td>
-        <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер за
+        <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер
+          за
           всеки браузър.
         </td>
         <td class="bg-positive">В браузъра (In-process) + Node.js бекенд. Директен достъп до DOM.
@@ -357,10 +358,12 @@
         <td><strong>Поддръжка на браузъри</strong></td>
         <td class="bg-positive">Всички основни браузъри, включително стари версии на IE и Safari.
         </td>
-        <td class="bg-neutral">Chrome, Firefox, Edge, Electron. Експериментална поддръжка за WebKit
+        <td class="bg-neutral">Chrome, Firefox, Edge, Electron. Експериментална поддръжка за
+          WebKit
           (Safari).
         </td>
-        <td class="bg-positive">Chromium (Chrome, Edge), WebKit (Safari), Firefox. Всички рендиращи
+        <td class="bg-positive">Chromium (Chrome, Edge), WebKit (Safari), Firefox. Всички
+          рендиращи
           машини.
         </td>
       </tr>
@@ -404,7 +407,8 @@
         <td><strong>Инсталация и настройка</strong></td>
         <td class="bg-negative">Сложна. Изисква управление на драйвери и съвместимост на версиите.
         </td>
-        <td class="bg-positive">Лесна. Инсталира се с една команда (<code>npm install cypress</code>)
+        <td class="bg-positive">Лесна. Инсталира се с една команда (<code>npm install
+          cypress</code>)
           и включва всичко необходимо.
         </td>
         <td class="bg-positive">Лесна. Инсталира браузърите автоматично (<code>npx playwright
@@ -443,7 +447,7 @@
   </div>
 </dialog>
 
-<script src="./js/main.ts" defer></script>
+<script src="js/main.js" defer></script>
 
 </body>
 </html>

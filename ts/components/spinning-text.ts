@@ -1,4 +1,4 @@
-export class SpinningTextElement extends HTMLElement {
+class SpinningTextElement extends HTMLElement {
   private readonly root: ShadowRoot;
   private readonly container: HTMLDivElement;
   private readonly resizeObserver: ResizeObserver;
@@ -163,7 +163,4 @@ export class SpinningTextElement extends HTMLElement {
   }
 }
 
-// Register the custom element
-if (!customElements.get('spinning-text')) {
-  customElements.define('spinning-text', SpinningTextElement);
-}
+customElements.define('spinning-text', SpinningTextElement);

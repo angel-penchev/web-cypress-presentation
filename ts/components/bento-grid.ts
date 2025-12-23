@@ -1,7 +1,3 @@
-/**
- * BentoGrid Component
- * A wrapper grid container.
- */
 class BentoGrid extends HTMLElement {
   connectedCallback() {
     // Base grid classes
