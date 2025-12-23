@@ -24,6 +24,7 @@
   <script type="module" src="./js/components/animated-theme-toggle.ts" defer></script>
   <script type="module" src="./js/components/bento-card.ts" defer></script>
   <script type="module" src="./js/components/bento-grid.ts" defer></script>
+  <script type="module" src="./js/components/spinning-text.ts"></script>
   <!-- END: Components -->
 
   <!-- START: Tailwind Dark Mode Configuration -->
@@ -71,10 +72,19 @@
 
 <bento-grid class="relative w-full p-4">
   <div class="absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
-    <animated-theme-toggler class="my-toggler" duration="500">
-      <img src="img/cypress.svg" alt="Cypress Logo"
-           class="w-48 h-48 pointer-events-none select-none"/>
-    </animated-theme-toggler>
+    <div class="relative w-64 h-64">
+      <animated-theme-toggler class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                              duration="500">
+        <img src="img/cypress.svg" alt="Cypress Logo"
+             class="w-48 h-48 pointer-events-none select-none"/>
+      </animated-theme-toggler>
+
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <spinning-text radius="8" duration="20">
+          CYPRESS • RESEARCHED BY ██████████ • ↓ CLICK HERE ↓ •
+        </spinning-text>
+      </div>
+    </div>
   </div>
 
   <bento-card
