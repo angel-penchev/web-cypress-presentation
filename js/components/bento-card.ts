@@ -22,7 +22,7 @@ class BentoCard extends HTMLElement {
     const backgroundHtml = backgroundNode ? backgroundNode.outerHTML : "";
     // Add specific classes to icon if it exists to match React styling
     if (iconNode) {
-      iconNode.removeAttribute("slot"); // Clean up
+      iconNode.removeAttribute("slot");
       iconNode.classList.add(
           "h-12", "w-12", "origin-left", "transform-gpu",
           "text-neutral-700", "transition-all", "duration-300",
@@ -40,8 +40,7 @@ class BentoCard extends HTMLElement {
 
     // Styles for the <bento-card> tag itself
     const hostClasses = [
-      "group", "relative", "col-span-3", "flex", "flex-col", "justify-between",
-      "overflow-hidden", "rounded-xl",
+      "group", "relative", "flex", "flex-col", "justify-between", "overflow-hidden", "rounded-xl",
       // Light styles
       "bg-white", "[box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
       // Dark styles
