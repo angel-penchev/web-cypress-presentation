@@ -58,9 +58,9 @@ class BentoCard extends HTMLElement {
       
       <div class="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 lg:group-hover:-translate-y-10">
         ${iconHtml}
-        <h3 class="text-xl font-semibold text-neutral-700 dark:text-neutral-300">
+        <p class="text-xl font-semibold text-neutral-700 dark:text-neutral-300">
           ${name}
-        </h3>
+        </p>
         <p class="max-w-lg text-neutral-400">
           ${description}
         </p>
