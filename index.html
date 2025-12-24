@@ -24,6 +24,7 @@
   <script src="js/components/animated-theme-toggle.js" defer></script>
   <script src="js/components/bento-card.js" defer></script>
   <script src="js/components/bento-grid.js" defer></script>
+  <script src="js/components/orbiting-circles.js" defer></script>
   <script src="js/components/spinning-text.js" defer></script>
   <!-- END: Components -->
 
@@ -80,7 +81,6 @@
   <!-- END: Custom Styles -->
 </head>
 <body class="bg-white dark:bg-black max-w-[1720px] mx-auto">
-
 <bento-grid class="relative w-full p-4">
   <div
       class=" justify-center items-center flex w-full md:w-auto h-full md:h-auto md:absolute z-10 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 ">
@@ -131,8 +131,13 @@
           d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
     </svg>
 
-    <div slot="background"
-         class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
+    <div slot="background" class="w-full h-full">
+      <img src="./img/cypress-architecture-1.png" alt="Cypress Architecture"
+           class="absolute h-full w-full object-cover opacity-70 group-hover:opacity-0 transition-opacity duration-300"/>
+
+      <img src="./img/cypress-architecture-2.png" alt="Cypress Architecture"
+           class="absolute h-full w-full object-cover opacity-0 group-hover:opacity-70 transition-opacity duration-300"/>
+    </div>
   </bento-card>
 
   <bento-card
@@ -142,6 +147,40 @@
       cta="Прочети повече"
       class="xl:row-span-2"
   >
+    <div slot="background"
+         class="absolute h-[300px] w-full ">
+
+      <orbiting-circles radius="90" duration="35" icon-size="40" reverse
+                        class="hidden xl:block -skew-y-12 -ml-30">
+        <img src="./img/cypress.svg" alt="Cypress"/>
+        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/selenium.svg" alt="Selenium"/>
+      </orbiting-circles>
+      <orbiting-circles radius="110" duration="20" icon-size="40" class="skew-x-6 skew-y-6">
+        <img src="./img/cypress.svg" alt="Cypress"/>
+        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/selenium.svg" alt="Selenium"/>
+      </orbiting-circles>
+      <orbiting-circles radius="80" duration="30" icon-size="40" reverse
+                        class="hidden xl:block skew-y-12 ml-30">
+        <img src="./img/cypress.svg" alt="Cypress"/>
+        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/selenium.svg" alt="Selenium"/>
+      </orbiting-circles>
+    </div>
+
+  </bento-card>
+
+  <bento-card
+      name="Инсталация и конфигурация"
+      description="Настройка на зависимостите и организация на файловата структура."
+      href="javascript:document.getElementById('04-installation-and-configuration').showModal();"
+      cta="Прочети повече"
+      class=""
+  >
+
+    <div slot="background"
+         class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
   </bento-card>
 </bento-grid>
 
@@ -444,6 +483,48 @@
       му като насърчаване на добри практики за тестване – фокусиране върху функционалността, а не
       върху поведението на браузъра.
     </p>
+  </div>
+</dialog>
+
+<!-- 04. Инсталация и конфигуриране -->
+<dialog id="04-installation-and-configuration" class="dialog"
+        aria-labelledby="04-installation-and-configuration-title"
+        aria-describedby="04-installation-and-configuration-description"
+>
+  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+    <header class="flex min-h-48 justify-center">
+      <h2 id="04-installation-and-configuration-title">Инсталация и конфигурация</h2>
+      <p id="04-installation-and-configuration-description">
+        Настройка на зависимостите и организация на файловата структура.
+      </p>
+    </header>
+
+    <p>
+      Cypress е проектиран да бъде "plug-and-play" решение, което минимизира времето за първоначална
+      настройка. За разлика от Selenium, където потребителят трябва да инсталира отделно езикови
+      библиотеки, драйвери за браузъри и тестови рамки, Cypress идва като единен пакет.
+    </p>
+
+    <h3>Системни изисквания и методи за инсталация</h3>
+
+    <p>
+      За да работи Cypress, е необходимо наличието на Node.js на работната машина. Препоръчва се
+      използването на LTS (Long Term Support) версия на Node.js (версия 16, 18 или по-нова), както и
+      64-битова операционна система. Инструментът не поддържа 32-битови системи.
+    </p>
+
+    <p>
+      Съществуват няколко начина за инсталация, като най-разпространеният е чрез пакетните мениджъри
+      на JavaScript екосистемата:
+    </p>
+
+    <ol>
+      <li>
+        <b>Инсталация чрез npm (Node Package Manager):</b> Това е стандартният подход. Навигирайте
+        до главната директория на вашия проект и изпълнете:
+        <pre><code>npm install cypress --save-dev</code></pre>
+      </li>
+    </ol>
   </div>
 </dialog>
 

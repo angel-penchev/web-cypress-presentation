@@ -58,16 +58,16 @@ class BentoCard extends HTMLElement {
       
       <div class="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 lg:group-hover:-translate-y-10">
         ${iconHtml}
-        <p class="text-xl font-semibold text-neutral-700 dark:text-neutral-300">
+        <p class="bg-white dark:bg-black text-xl font-semibold text-neutral-700 dark:text-neutral-300">
           ${name}
         </p>
-        <p class="max-w-lg text-neutral-400">
+        <p class="bg-white dark:bg-black max-w-lg text-neutral-400">
           ${description}
         </p>
       </div>
 
       <div class="pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-        <a href="${href}" class="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 variant-link p-0 text-neutral-700 dark:text-neutral-300 font-bold">
+        <a href="${href}" class="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 variant-link p-0 text-neutral-700 dark:text-neutral-300 font-bold">
           ${cta}
           ${arrowIcon}
         </a>
