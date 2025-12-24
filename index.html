@@ -118,7 +118,7 @@
 
       <div class="absolute h-[200px] w-full opacity-50 bg-blue-500 blur-3xl rounded-full"></div>
       <img src="./img/workflow.webp" alt="Automated Testing Workflow"
-           class="absolute xl:w-1/2 left-1/2 transform -translate-x-1/2 translate-y-[4rem] opacity-70"/>
+           class="absolute w-1/2 md:w-full xl:w-1/2 left-1/2 transform -translate-x-1/2 translate-y-[4rem] opacity-70"/>
 
     </div>
   </bento-card>
@@ -199,7 +199,7 @@
         aria-describedby="01-introduction-to-automated-testing-description"
 >
   <div
-      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+      class="w-[90vw] max-w-7xl max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="01-introduction-to-automated-testing-title">Въведение в автоматизираното тестване</h2>
       <p id="01-introduction-to-automated-testing-description">
@@ -260,7 +260,7 @@
         aria-describedby="02-technical-architecture-of-cypress-description"
 >
   <div
-      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+      class="w-[90vw] max-w-7xl max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="02-technical-architecture-of-cypress-title">Технически архитектура на Cypress</h2>
       <p id="02-technical-architecture-of-cypress-description">
@@ -357,7 +357,7 @@
         aria-describedby="03-cypress-selenium-and-playwright-description"
 >
   <div
-      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+      class="w-[90vw] max-w-7xl max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="03-cypress-selenium-and-playwright-title">Cypress, Selenium и Playwright</h2>
       <p id="03-cypress-selenium-and-playwright-description">
@@ -505,7 +505,7 @@
         aria-describedby="04-installation-and-configuration-description"
 >
   <div
-      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+      class="w-[90vw] max-w-7xl max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="04-installation-and-configuration-title">Инсталация и конфигурация</h2>
       <p id="04-installation-and-configuration-description">
@@ -537,8 +537,101 @@
         <b>Инсталация чрез npm (Node Package Manager):</b> Това е стандартният подход. Навигирайте
         до главната директория на вашия проект и изпълнете:
         <pre><code>npm install cypress --save-dev</code></pre>
+        Този метод инсталира Cypress като dependency за разработка (<code>devDependencies</code>) в
+        <code>package.json</code>, което гарантира, че всички разработчици в екипа ще използват една
+        и съща версия на инструмента.
+      </li>
+
+      <li>
+        <b>Инсталация чрез pnpm:</b> За екипи, използващи <code>pnpm</code>:
+        <pre><code>pnpm install cypress --save-dev</code></pre>
+      </li>
+
+      <li>
+        <b>Директно инсталиране:</b> За среда без достъп до Node.js или за бързи експерименти,
+        Cypress предлага директно изтегляне на изпълним файл от техния уебсайт. Този архив съдържа
+        всичко необходимо за стартиране на инструмента без инсталация на зависимости.
       </li>
     </ol>
+
+    <p>
+      <b>Важно:</b> При инсталация чрез npm/pnpm, Cypress автоматично изтегля и бинарен файл
+      (изпълнимия файл на Cypress App). В корпоративни мрежи със строги защитни стени, това
+      изтегляне може да бъде блокирано. В такива случаи може да се използва променливата на средата
+      <code>CYPRESS_INSTALL_BINARY</code> за посочване на локален път или алтернативен URL, или да
+      се пропусне изтеглянето и да се използва предварително инсталиран бинарен файл.
+    </p>
+
+    <h3>Стандартна структура (версия 10+)</h3>
+
+    <pre><code>
+        my-project/
+        ├── cypress.config.js      // Основен конфигурационен файл
+        ├── cypress/
+        │   ├── e2e/               // Тестови спецификации (Spec files)
+        │   │   └── login.cy.js
+        │   ├── fixtures/          // Статични данни (JSON) за mock-ване
+        │   │   └── users.json
+        │   ├── support/           // Глобални команди и конфигурации
+        │   │   ├── commands.js    // Потребителски команди
+        │   │   └── e2e.js         // Глобален входен файл за E2E
+        │   ├── downloads/         // Автоматично изтеглени файлове
+        │   ├── screenshots/       // Снимки при грешка или по команда
+        │   └── videos/            // Видео записи от тестовете
+        └── node_modules/
+    </code></pre>
+
+    <h3>Ключови директории:</h3>
+    <ul>
+      <li>
+        <b>e2e:</b> Тук се намират самите тестове. Разширението на файловете обикновено е <code>.cy.js</code>,
+        <code>.cy.ts</code>, <code>.cy.jsx</code> или <code>.cy.tsx</code>.
+      </li>
+      <li>
+        <b>fixtures:</b> Използва се за съхранение на данни, които не се променят (mock data).
+        Например, вместо да създавате потребител в базата данни всеки път, можете да заредите JSON
+        файл с потребителски данни чрез <code>cy.fixture()</code> и да го използвате в мрежовите
+        stub-ове.
+      </li>
+      <li>
+        <b>support:</b> Този код се изпълнява преди всеки тест. Файлът <code>e2e.js</code> (или
+        <code>index.js</code> в по-стари версии) е мястото за импортиране на плъгини или глобални
+        <code>beforeEach</code> функции. Файлът <code>commands.js</code> се използва за дефиниране
+        на потребителски команди (Custom Commands), които разширяват функционалността на
+        <code>cy</code> обекта.
+      </li>
+    </ul>
+
+    <h3>Файл за конфигурация (<code>cypress.config.js</code>)</h3>
+    <p>
+      Файлът <code>cypress.config.js</code> (или <code>.ts</code>) е централното място за управление
+      на поведението на Cypress. Той използва <code>defineConfig</code> помощната функция за
+      IntelliSense поддръжка. Ето примерна конфигурация:
+    </p>
+
+    <pre><code>
+const { defineConfig } = require("cypress");
+
+module.exports = defineConfig({
+  e2e: {
+    baseUrl: 'http://localhost:3000', // Базов URL за cy.visit()
+    viewportWidth: 1280,              // Ширина на прозореца
+    viewportHeight: 720,              // Височина на прозореца
+    defaultCommandTimeout: 5000,      // Време за изчакване на команди (5 сек)
+    video: true,                      // Включване на видео записа
+    setupNodeEvents(on, config) {
+      // Слушатели за събития в Node.js процеса (напр. за плъгини)
+    },
+  },
+});
+    </code></pre>
+
+    <p>
+      Използването на <code>baseUrl</code> е силно препоръчително. То позволява в тестовете да се
+      използва <code>cy.visit('/')</code> вместо пълния адрес. Това прави тестовете преносими между
+      различни среди (localhost, staging, production) чрез проста промяна на конфигурацията или
+      подаване на променлива на средата при стартиране.
+    </p>
   </div>
 </dialog>
 
