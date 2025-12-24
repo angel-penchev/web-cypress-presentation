@@ -89,8 +89,9 @@
   <div
       class=" justify-center items-center flex w-full md:w-auto h-full md:h-auto md:absolute z-10 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 ">
     <div class="relative">
-      <animated-theme-toggler class="rounded w-32 h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                              duration="500">
+      <animated-theme-toggler
+          class="rounded w-32 h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          duration="500">
         <img src="img/cypress.svg" alt="Cypress Logo"
              class="w-48 h-48 pointer-events-none select-none"/>
       </animated-theme-toggler>
@@ -108,7 +109,7 @@
       description="Модернизиране на QA процесите чрез автоматизация директно в браузъра."
       href="javascript:document.getElementById('01-introduction-to-automated-testing').showModal();"
       cta="Прочети повече"
-      class="xl:col-span-2"
+      class="lg:col-span-2"
   >
 
     <div slot="icon"
@@ -188,8 +189,13 @@
     <div slot="icon"
          class="w-12 h-12 bg-neutral-700 dark:bg-neutral-300 [mask-image:url(./img/section-icons/setup.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
-    <div slot="background"
-         class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
+    <div slot="background" class="w-full h-full">
+      <img src="./img/cat-mechanic.png" alt="Cat Mechanic"
+           class="absolute h-full w-full object-cover opacity-70 group-hover:opacity-0 transition-opacity duration-300"/>
+
+      <img src="./img/cat-mechanic-zoom.png" alt="Cat Mechanic"
+           class="absolute h-full w-full object-cover opacity-0 group-hover:opacity-70 transition-opacity duration-300"/>
+    </div>
   </bento-card>
 
 
@@ -648,6 +654,162 @@ module.exports = defineConfig({
       използва <code>cy.visit('/')</code> вместо пълния адрес. Това прави тестовете преносими между
       различни среди (localhost, staging, production) чрез проста промяна на конфигурацията или
       подаване на променлива на средата при стартиране.
+    </p>
+  </div>
+</dialog>
+
+
+<!-- 05. Писане на тестове: Синтаксис и основни концепции -->
+<dialog id="05-writing-tests-syntax-and-basic-concepts" class="dialog"
+        aria-labelledby="05-writing-tests-syntax-and-basic-concepts-title"
+        aria-describedby="05-writing-tests-syntax-and-basic-concepts-description"
+>
+  <div
+      class="w-[90vw] max-w-7xl max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+    <header class="flex min-h-48 justify-center">
+      <h2 id="05-writing-tests-syntax-and-basic-concepts-title">
+        Писане на тестове: Синтаксис и основни концепции
+      </h2>
+      <p id="05-writing-tests-syntax-and-basic-concepts-description">
+        Основни команди, стратегии за селектиране и автоматично изчакване.
+      </p>
+    </header>
+
+    <p>
+      Синтаксисът на Cypress е изграден върху популярната рамка за тестване <b>Mocha</b> (за
+      структурата на тестовете) и библиотеката за твърдения <b>Chai</b> (за проверките). Това прави
+      кода четим и близък до естествения човешки говор.
+    </p>
+
+    <h3>Структура на тестовете</h3>
+
+    <p>
+      Всеки тестов файл обикновено съдържа един или повече <code>describe</code> блока, които
+      групират свързани тестове (Test Suite), и <code>it</code> блокове, които представляват
+      отделните тестови сценарии (Test Cases).
+    </p>
+
+    <pre>
+      <code>
+        describe('Модул за автентикация', () => {
+          beforeEach(() => {
+            // Код, който се изпълнява преди всеки тест в този блок
+            cy.visit('/login');
+          });
+
+          it('Трябва да позволи вход с валидни данни', () => {
+            // Тестови стъпки
+            cy.get('[data-test="username"]').type('user1');
+            cy.get('[data-test="password"]').type('pass123');
+            cy.get('button[type="submit"]').click();
+
+            // Проверка (Assertion)
+            cy.url().should('include', '/dashboard');
+          });
+
+          it('Трябва да покаже грешка при невалидна парола', () => {
+            //...
+          });
+        });
+      </code>
+    </pre>
+
+    <p>
+      По този начин се създават ясни и организирани тестове, които лесно могат да бъдат прочетени
+      (почти като естествен език) и поддържани. Куките <code>before</code>, <code>after</code>,
+      <code>beforeEach</code> и <code>afterEach</code> позволяват управление на състоянието преди и
+      след тестовете. beforeEach е особено полезна за нулиране на състоянието или навигация до
+      началната точка, гарантирайки изолация на тестовете.
+    </p>
+
+    <h3>Взаимодействие с елементи и "The Chain of Commands"</h3>
+
+    <p>
+      В Cypress командите се свързват във верига (chaining). Всяка команда връща обект (subject),
+      който се предава на следващата команда. Например, <code>cy.get()</code> връща DOM елемент,
+      върху който <code>type()</code> извършва действие, а <code>should()</code> прави проверка.
+      Основните команди за взаимодействие включват:
+    </p>
+
+    <ul>
+      <li>
+        <code>cy.visit(url)</code>: Навигира браузъра до даден URL..
+      </li>
+      <li>
+        <code>cy.get(selector)</code>: Намира един или повече DOM елементи по CSS селектор. Това е
+        основният метод за селектиране.
+      </li>
+      <li>
+        <code>cy.contains(content)</code>: Намира елемент, съдържащ определен текст. Много полезно
+        за намиране на бутони по техния етикет (напр. <code>cy.contains('Вход')</code> ).
+      </li>
+      <li>
+        <code>cy.click()</code>: Симулира клик върху елемента.
+      </li>
+      <li>
+        <code>cy.type(text)</code>: Въвежда текст в input полета. Поддържа и специални клавиши като
+        <code>{enter}</code>.
+      </li>
+      <li>
+        <code>cy.clear()</code>: Изчиства съдържанието на input поле.
+      </li>
+      <li>
+        <code>cy.check()</code> / <code>cy.uncheck()</code>: За работа с checkbox и radio бутони.
+      </li>
+      <li>
+        <code>cy.select(option)</code>: Избира опция от <code>&lt;select&gt;</code> меню.
+      </li>
+    </ul>
+
+    <h3>Стратегии за селектиране и добри практики</h3>
+    <p>
+      Един от най-честите проблеми при автоматизираното тестване е чупливостта на селекторите. Ако
+      се използват класове (<code>.btn-primary</code>) или ID-та (<code>#submit-btn</code>), тестовете
+      могат да спрат да работят при промяна на дизайна или рефакториране на CSS/JS кода.
+    </p>
+
+    <p>
+      За да се избегне това, препоръчва се използването на специални атрибути за тестване, като
+      <code>data-test</code>, <code>data-cy</code> или <code>data-testid</code>. Например:
+    <ul>
+      <li>
+        <b>Лошо:</b> <code>cy.get('button.btn-large')</code> – обвързано със стила.
+      </li>
+      <li>
+        <b>Лошо:</b> <code>cy.get('#main-content')</code> – обвързано с JS логиката или структурата.
+      </li>
+      <li>
+        <b>Добро:</b> <code>cy.get('[data-cy="submit-login"]')</code> – изричен договор между разработчика и QA инженера.
+      </li>
+    </ul>
+
+    <p>
+      За улеснение, може да се създаде потребителска команда <code>cy.getBySel('submit-login')</code>, която капсулира логиката на <code>[data-test=...]</code>.
+    </p>
+
+    <h3>Автоматично изчакване (Automatic Waiting) и Асинхронност</h3>
+
+    <p>
+      Това е концепцията, която най-много отличава Cypress. Командите в Cypress са асинхронни, но изглеждат като синхронен код. Те не се изпълняват в момента на извикването им, а се добавят в опашка (queue) за по-късно изпълнение.
+    </p>
+
+    <p>
+      Когато извикате <code>cy.get('.element')</code>, Cypress не се проваля веднага, ако елементът липсва. Вместо това, той влиза в цикъл на повторение (retry-loop). Той проверява DOM-а многократно за наличието на елемента в рамките на зададения <code>defaultCommandTimeout</code> (по подразбиране 4 секунди). Едва ако елементът не се появи след 4 секунди, тестът се проваля.
+    </p>
+
+    <p>
+      Освен това, Cypress проверява дали елементът е "actionable" преди да взаимодейства с него. Елементът трябва да е:
+    </p>
+
+    <ol>
+      <li>Видим (не <code>display: none</code>, <code>visibility: hidden</code>).</li>
+      <li>Не е скрит зад друг елемент (not covered).</li>
+      <li>Не е деактивиран (<code>disabled</code>).</li>
+      <li>Не се анимира в момента.</li>
+    </ol>
+
+    <p>
+      Този механизъм елиминира нуждата от <code>cy.wait(1000)</code> или подобни "sleep" команди, които правят тестовете бавни и ненадеждни.
     </p>
   </div>
 </dialog>
