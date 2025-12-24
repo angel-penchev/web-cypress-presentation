@@ -77,6 +77,10 @@
     td {
       @apply border border-gray-700 px-4 py-3 align-top dark:text-gray-300;
     }
+
+    .dialog > * {
+      @apply p-0;
+    }
   </style>
   <!-- END: Custom Styles -->
 </head>
@@ -189,7 +193,7 @@
         aria-labelledby="01-introduction-to-automated-testing-title"
         aria-describedby="01-introduction-to-automated-testing-description"
 >
-  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="01-introduction-to-automated-testing-title">Въведение в автоматизираното тестване</h2>
       <p id="01-introduction-to-automated-testing-description">
@@ -249,7 +253,7 @@
         aria-labelledby="02-technical-architecture-of-cypress-title"
         aria-describedby="02-technical-architecture-of-cypress-description"
 >
-  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="02-technical-architecture-of-cypress-title">Технически архитектура на Cypress</h2>
       <p id="02-technical-architecture-of-cypress-description">
@@ -345,7 +349,7 @@
         aria-labelledby="03-cypress-selenium-and-playwright-title"
         aria-describedby="03-cypress-selenium-and-playwright-description"
 >
-  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="03-cypress-selenium-and-playwright-title">Cypress, Selenium и Playwright</h2>
       <p id="03-cypress-selenium-and-playwright-description">
@@ -377,8 +381,7 @@
       <tr>
         <td><strong>Архитектура</strong></td>
         <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер
-          за
-          всеки браузър.
+          за всеки браузър.
         </td>
         <td class="bg-positive">В браузъра (In-process) + Node.js бекенд. Директен достъп до DOM.
         </td>
@@ -491,7 +494,7 @@
         aria-labelledby="04-installation-and-configuration-title"
         aria-describedby="04-installation-and-configuration-description"
 >
-  <div class="min-w-[90vw] max-h-[90vh] flex flex-col gap-2 p-6 overflow-y-auto">
+  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="04-installation-and-configuration-title">Инсталация и конфигурация</h2>
       <p id="04-installation-and-configuration-description">
