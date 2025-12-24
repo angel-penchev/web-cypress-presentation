@@ -193,7 +193,8 @@
         aria-labelledby="01-introduction-to-automated-testing-title"
         aria-describedby="01-introduction-to-automated-testing-description"
 >
-  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+  <div
+      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="01-introduction-to-automated-testing-title">Въведение в автоматизираното тестване</h2>
       <p id="01-introduction-to-automated-testing-description">
@@ -253,7 +254,8 @@
         aria-labelledby="02-technical-architecture-of-cypress-title"
         aria-describedby="02-technical-architecture-of-cypress-description"
 >
-  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+  <div
+      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="02-technical-architecture-of-cypress-title">Технически архитектура на Cypress</h2>
       <p id="02-technical-architecture-of-cypress-description">
@@ -349,7 +351,8 @@
         aria-labelledby="03-cypress-selenium-and-playwright-title"
         aria-describedby="03-cypress-selenium-and-playwright-description"
 >
-  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+  <div
+      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="03-cypress-selenium-and-playwright-title">Cypress, Selenium и Playwright</h2>
       <p id="03-cypress-selenium-and-playwright-description">
@@ -364,101 +367,103 @@
       страни.
     </p>
 
-    <table>
-      <caption>
-        Таблица 1. Сравнение на водещи инструменти за E2E тестване
-      </caption>
+    <div class="overflow-x-auto w-full shrink-0">
+      <table class="min-w-[700px] md:min-w-full">
+        <caption>
+          Таблица 1. Сравнение на водещи инструменти за E2E тестване
+        </caption>
 
-      <thead>
-      <tr>
-        <th>Характеристика</th>
-        <th>Selenium WebDriver</th>
-        <th>Cypress</th>
-        <th>Playwright</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-        <td><strong>Архитектура</strong></td>
-        <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер
-          за всеки браузър.
-        </td>
-        <td class="bg-positive">В браузъра (In-process) + Node.js бекенд. Директен достъп до DOM.
-        </td>
-        <td class="bg-positive">WebSocket комуникация (Chrome DevTools Protocol). Единен API за
-          всички браузъри.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Езици за писане</strong></td>
-        <td class="bg-positive">Java, C#, Python, Ruby, JavaScript, Kotlin.</td>
-        <td class="bg-negative">JavaScript, TypeScript. (Ограничен до езиците на уеб фронтенда).
-        </td>
-        <td class="bg-positive">JavaScript, TypeScript, Python, Java, C#.</td>
-      </tr>
-      <tr>
-        <td><strong>Поддръжка на браузъри</strong></td>
-        <td class="bg-positive">Всички основни браузъри, включително стари версии на IE и Safari.
-        </td>
-        <td class="bg-neutral">Chrome, Firefox, Edge, Electron. Експериментална поддръжка за
-          WebKit
-          (Safari).
-        </td>
-        <td class="bg-positive">Chromium (Chrome, Edge), WebKit (Safari), Firefox. Всички
-          рендиращи
-          машини.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Скорост на изпълнение</strong></td>
-        <td class="bg-negative">По-бавно поради мрежовата комуникация (overhead) между тест и
-          драйвер.
-        </td>
-        <td class="bg-positive">Много бързо локално изпълнение поради липсата на мрежов лаг към
-          драйвера.
-        </td>
-        <td class="bg-positive">Изключително бързо, поддържа паралелно изпълнение на ниво процес.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Стабилност (Flakiness)</strong></td>
-        <td class="bg-negative">Склонност към нестабилност. Изисква ръчно управление на
-          изчакванията.
-        </td>
-        <td class="bg-positive">Висока стабилност благодарение на вграденото автоматично
-          изчакване.
-        </td>
-        <td class="bg-positive">Висока стабилност с автоматично изчакване и изолирани контексти.
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Мулти-таб/ Мулти-прозорец</strong></td>
-        <td class="bg-positive">Пълна поддръжка. Може да управлява множество прозорци.</td>
-        <td class="bg-negative">Не се поддържа (архитектурно ограничение). Тестът е ограничен до
-          един таб.
-        </td>
-        <td class="bg-positive">Пълна поддръжка чрез <code>BrowserContexts</code>.</td>
-      </tr>
-      <tr>
-        <td><strong>Мрежово прихващане</strong></td>
-        <td class="bg-negative">Ограничено, често изисква допълнителни прокси инструменти.</td>
-        <td class="bg-positive">Пълно и мощно вградено API (<code>cy.intercept</code>).</td>
-        <td class="bg-positive">Пълно и мощно вградено API за мрежов контрол.</td>
-      </tr>
-      <tr>
-        <td><strong>Инсталация и настройка</strong></td>
-        <td class="bg-negative">Сложна. Изисква управление на драйвери и съвместимост на версиите.
-        </td>
-        <td class="bg-positive">Лесна. Инсталира се с една команда (<code>npm install
-          cypress</code>)
-          и включва всичко необходимо.
-        </td>
-        <td class="bg-positive">Лесна. Инсталира браузърите автоматично (<code>npx playwright
-          install</code>).
-        </td>
-      </tr>
-      </tbody>
-    </table>
+        <thead>
+        <tr>
+          <th>Характеристика</th>
+          <th>Selenium WebDriver</th>
+          <th>Cypress</th>
+          <th>Playwright</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><strong>Архитектура</strong></td>
+          <td class="bg-neutral">Client-Server (JSON Wire Protocol / W3C WebDriver). Външен драйвер
+            за всеки браузър.
+          </td>
+          <td class="bg-positive">В браузъра (In-process) + Node.js бекенд. Директен достъп до DOM.
+          </td>
+          <td class="bg-positive">WebSocket комуникация (Chrome DevTools Protocol). Единен API за
+            всички браузъри.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Езици за писане</strong></td>
+          <td class="bg-positive">Java, C#, Python, Ruby, JavaScript, Kotlin.</td>
+          <td class="bg-negative">JavaScript, TypeScript. (Ограничен до езиците на уеб фронтенда).
+          </td>
+          <td class="bg-positive">JavaScript, TypeScript, Python, Java, C#.</td>
+        </tr>
+        <tr>
+          <td><strong>Поддръжка на браузъри</strong></td>
+          <td class="bg-positive">Всички основни браузъри, включително стари версии на IE и Safari.
+          </td>
+          <td class="bg-neutral">Chrome, Firefox, Edge, Electron. Експериментална поддръжка за
+            WebKit
+            (Safari).
+          </td>
+          <td class="bg-positive">Chromium (Chrome, Edge), WebKit (Safari), Firefox. Всички
+            рендиращи
+            машини.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Скорост на изпълнение</strong></td>
+          <td class="bg-negative">По-бавно поради мрежовата комуникация (overhead) между тест и
+            драйвер.
+          </td>
+          <td class="bg-positive">Много бързо локално изпълнение поради липсата на мрежов лаг към
+            драйвера.
+          </td>
+          <td class="bg-positive">Изключително бързо, поддържа паралелно изпълнение на ниво процес.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Стабилност (Flakiness)</strong></td>
+          <td class="bg-negative">Склонност към нестабилност. Изисква ръчно управление на
+            изчакванията.
+          </td>
+          <td class="bg-positive">Висока стабилност благодарение на вграденото автоматично
+            изчакване.
+          </td>
+          <td class="bg-positive">Висока стабилност с автоматично изчакване и изолирани контексти.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Мулти-таб/ Мулти-прозорец</strong></td>
+          <td class="bg-positive">Пълна поддръжка. Може да управлява множество прозорци.</td>
+          <td class="bg-negative">Не се поддържа (архитектурно ограничение). Тестът е ограничен до
+            един таб.
+          </td>
+          <td class="bg-positive">Пълна поддръжка чрез <code>BrowserContexts</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Мрежово прихващане</strong></td>
+          <td class="bg-negative">Ограничено, често изисква допълнителни прокси инструменти.</td>
+          <td class="bg-positive">Пълно и мощно вградено API (<code>cy.intercept</code>).</td>
+          <td class="bg-positive">Пълно и мощно вградено API за мрежов контрол.</td>
+        </tr>
+        <tr>
+          <td><strong>Инсталация и настройка</strong></td>
+          <td class="bg-negative">Сложна. Изисква управление на драйвери и съвместимост на версиите.
+          </td>
+          <td class="bg-positive">Лесна. Инсталира се с една команда (<code>npm install
+            cypress</code>)
+            и включва всичко необходимо.
+          </td>
+          <td class="bg-positive">Лесна. Инсталира браузърите автоматично (<code>npx playwright
+            install</code>).
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3>Selenium: Ветеранът</h3>
     <p>
@@ -494,7 +499,8 @@
         aria-labelledby="04-installation-and-configuration-title"
         aria-describedby="04-installation-and-configuration-description"
 >
-  <div class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
+  <div
+      class="min-w-[90vw] max-h-[80vh] flex flex-col gap-2 p-6! -translate-y-[45vh] overflow-y-auto">
     <header class="flex min-h-48 justify-center">
       <h2 id="04-installation-and-configuration-title">Инсталация и конфигурация</h2>
       <p id="04-installation-and-configuration-description">
