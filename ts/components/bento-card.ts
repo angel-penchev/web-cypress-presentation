@@ -59,7 +59,7 @@ class BentoCard extends HTMLElement {
       <a href="${href}" class="block h-full w-full">
         <div>${backgroundHtml}</div>
         
-        <div class="absolute bottom-0 pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 lg:group-hover:-translate-y-10">
+        <div class="absolute bottom-0 pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 group-hover:-translate-y-10">
           ${iconHtml}
           <p class="bg-white dark:bg-black text-xl font-semibold text-neutral-700 dark:text-neutral-300">
             ${name}
@@ -69,7 +69,7 @@ class BentoCard extends HTMLElement {
           </p>
         </div>
 
-        <div class="pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        <div class="pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 underline">
           <span class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors h-9 px-4 py-2 variant-link p-0 text-neutral-700 dark:text-neutral-300 font-bold">
             ${cta}
             ${arrowIcon}
