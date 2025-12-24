@@ -110,11 +110,9 @@
       cta="Прочети повече"
       class="xl:col-span-2"
   >
-    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 3v18h18"/>
-      <path d="m19 9-5 5-4-4-3 3"/>
-    </svg>
+
+    <div slot="icon"
+         class="w-12 h-12 bg-white [mask-image:url(./img/section-icons/wave.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background"
          class="absolute right-0 top-0 h-[200px] w-[200px] opacity-10 bg-blue-500 blur-3xl rounded-full"></div>
@@ -127,13 +125,9 @@
       cta="Прочети повече"
       class=""
   >
-    <svg slot="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <line x1="2" x2="22" y1="12" y2="12"/>
-      <path
-          d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-    </svg>
+
+    <div slot="icon"
+         class="w-12 h-12 bg-white [mask-image:url(./img/section-icons/lego-brick.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background" class="w-full h-full">
       <img src="./img/cypress-architecture-1.png" alt="Cypress Architecture"
@@ -148,12 +142,16 @@
       name="Cypress, Selenium и Playwright"
       description="Избор на правилния инструмент спрямо нуждите на проекта и екипа."
       href="javascript:document.getElementById('03-cypress-selenium-and-playwright').showModal();"
-      cta="Прочети повече"
+      cta="Сравни инструментите"
       class="xl:row-span-2"
   >
+
+    <div slot="icon"
+         class="w-12 h-12 bg-black dark:bg-white [mask-image:url(./img/section-icons/vs.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+
+
     <div slot="background"
          class="absolute h-[300px] w-full ">
-
       <orbiting-circles radius="90" duration="35" icon-size="40" reverse
                         class="hidden xl:block -skew-y-12 -ml-30">
         <img src="./img/cypress.svg" alt="Cypress"/>
@@ -179,9 +177,11 @@
       name="Инсталация и конфигурация"
       description="Настройка на зависимостите и организация на файловата структура."
       href="javascript:document.getElementById('04-installation-and-configuration').showModal();"
-      cta="Прочети повече"
+      cta="Виж повече"
       class=""
   >
+    <div slot="icon"
+         class="w-12 h-12 bg-black dark:bg-white [mask-image:url(./img/section-icons/setup.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background"
          class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
