@@ -84,12 +84,12 @@
   </style>
   <!-- END: Custom Styles -->
 </head>
-<body class="bg-white dark:bg-black max-w-[1720px] mx-auto">
+<body class="bg-neutral-100 dark:bg-black max-w-[1720px] mx-auto">
 <bento-grid class="relative w-full p-4">
   <div
       class=" justify-center items-center flex w-full md:w-auto h-full md:h-auto md:absolute z-10 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 ">
-    <div class="relative w-64 h-64">
-      <animated-theme-toggler class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+    <div class="relative">
+      <animated-theme-toggler class="rounded w-32 h-32 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
                               duration="500">
         <img src="img/cypress.svg" alt="Cypress Logo"
              class="w-48 h-48 pointer-events-none select-none"/>
@@ -112,7 +112,7 @@
   >
 
     <div slot="icon"
-         class="w-12 h-12 bg-white [mask-image:url(./img/section-icons/wave.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+         class="w-12 h-12 bg-neutral-700 dark:bg-neutral-300 [mask-image:url(./img/section-icons/wave.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background" class="relative">
 
@@ -132,7 +132,7 @@
   >
 
     <div slot="icon"
-         class="w-12 h-12 bg-white [mask-image:url(./img/section-icons/lego-brick.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+         class="w-12 h-12 bg-neutral-300 [mask-image:url(./img/section-icons/lego-brick.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background" class="w-full h-full">
       <img src="./img/cypress-architecture-1.png" alt="Cypress Architecture"
@@ -148,30 +148,30 @@
       description="Избор на правилния инструмент спрямо нуждите на проекта и екипа."
       href="javascript:document.getElementById('03-cypress-selenium-and-playwright').showModal();"
       cta="Сравни инструментите"
-      class="xl:row-span-2"
+      class="md:row-span-2"
   >
 
     <div slot="icon"
-         class="w-12 h-12 bg-black dark:bg-white [mask-image:url(./img/section-icons/vs.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+         class="w-12 h-12 bg-neutral-700 dark:bg-neutral-300 [mask-image:url(./img/section-icons/vs.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
 
     <div slot="background"
          class="absolute h-[300px] w-full ">
       <orbiting-circles radius="90" duration="35" icon-size="40" reverse
-                        class="hidden xl:block -skew-y-12 -ml-30">
+                        class="hidden md:block -skew-y-12 -ml-30">
         <img src="./img/cypress.svg" alt="Cypress"/>
-        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/playwright.svg" alt="Playwright"/>
         <img src="./img/selenium.svg" alt="Selenium"/>
       </orbiting-circles>
       <orbiting-circles radius="110" duration="20" icon-size="40" class="skew-x-6 skew-y-6">
         <img src="./img/cypress.svg" alt="Cypress"/>
-        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/playwright.svg" alt="Playwright"/>
         <img src="./img/selenium.svg" alt="Selenium"/>
       </orbiting-circles>
       <orbiting-circles radius="80" duration="30" icon-size="40" reverse
                         class="hidden xl:block skew-y-12 ml-30">
         <img src="./img/cypress.svg" alt="Cypress"/>
-        <img src="./img/playwright.svg" alt="Playwritght"/>
+        <img src="./img/playwright.svg" alt="Playwright"/>
         <img src="./img/selenium.svg" alt="Selenium"/>
       </orbiting-circles>
     </div>
@@ -186,10 +186,27 @@
       class=""
   >
     <div slot="icon"
-         class="w-12 h-12 bg-black dark:bg-white [mask-image:url(./img/section-icons/setup.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+         class="w-12 h-12 bg-neutral-700 dark:bg-neutral-300 [mask-image:url(./img/section-icons/setup.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
     <div slot="background"
          class="absolute -right-10 top-10 h-[300px] w-full opacity-5 bg-gradient-to-r from-green-500 to-emerald-700 skew-y-12"></div>
+  </bento-card>
+
+
+  <bento-card
+      name="Писане на тестове: Синтаксис и основни концепции"
+      description="Основни команди, стратегии за селектиране и автоматично изчакване."
+      href="javascript:document.getElementById('05-writing-tests-syntax-and-basic-concepts').showModal();"
+      cta="Виж повече"
+      class="md:col-span-2"
+  >
+    <div slot="icon"
+         class="w-12 h-12 bg-neutral-700 dark:bg-neutral-300 [mask-image:url(./img/section-icons/test.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
+
+    <div slot="background" class="w-full h-full">
+      <img src="./img/cat-typing.gif" alt="Cat typing"
+           class="absolute h-full w-full object-cover opacity-70"/>
+    </div>
   </bento-card>
 </bento-grid>
 
