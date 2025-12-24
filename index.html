@@ -114,8 +114,13 @@
     <div slot="icon"
          class="w-12 h-12 bg-white [mask-image:url(./img/section-icons/wave.svg)] [mask-size:contain] [mask-repeat:no-repeat]"></div>
 
-    <div slot="background"
-         class="absolute right-0 top-0 h-[200px] w-[200px] opacity-10 bg-blue-500 blur-3xl rounded-full"></div>
+    <div slot="background" class="relative">
+
+      <div class="absolute h-[200px] w-full opacity-50 bg-blue-500 blur-3xl rounded-full"></div>
+      <img src="./img/workflow.webp" alt="Automated Testing Workflow"
+           class="absolute xl:w-1/2 left-1/2 transform -translate-x-1/2 translate-y-[4rem] opacity-70"/>
+
+    </div>
   </bento-card>
 
   <bento-card
