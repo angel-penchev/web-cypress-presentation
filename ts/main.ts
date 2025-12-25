@@ -32,21 +32,40 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const dialogs = Array.from(document.querySelectorAll("dialog"));
+const dialogs = Array.from(document.querySelectorAll("dialog"));
 
-  // The HTML for the floating hints
-  const hintsMarkup = `
-    <div class="flex flex-col items-center gap-1 text-black/80 dark:text-white/80 pointer-events-none animate-in fade-in duration-500">
+function nextDialog(dialogs: HTMLDialogElement[], currentIndex: number) {
+  dialogs[currentIndex].close();
+  const nextIndex = (currentIndex + 1) % dialogs.length;
+  dialogs[nextIndex].showModal();
+}
+
+function prevDialog(dialogs: HTMLDialogElement[], currentIndex: number) {
+  dialogs[currentIndex].close();
+  const prevIndex = (currentIndex - 1 + dialogs.length) % dialogs.length;
+  dialogs[prevIndex].showModal();
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Inject markup into every dialog
+  dialogs.forEach((dialog, index) => {
+    // The HTML for the floating hints
+    const hintsMarkup = `
+    <div class="flex flex-col items-center gap-1 text-black/80 dark:text-white/80 animate-in fade-in duration-500">
       <div>
         <span class="text-[10px] uppercase tracking-widest opacity-70">Навигация</span>
       </div>
       <div class="flex items-center gap-3 text-sm font-mono bg-black/50 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md shadow-2xl">
-        <span class="text-xs text-white">НАЗАД</span> 
-        <kbd class="bg-white/20 px-2 py-0.5 rounded text-white min-w-[24px] text-center">←</kbd> 
+        <a href="javascript:prevDialog(dialogs, ${index})">
+          <span class="text-xs text-white">НАЗАД</span> 
+          <kbd class="bg-white/20 px-2 py-0.5 rounded text-white min-w-[24px] text-center">←</kbd> 
+        </a>
         <span class="opacity-30">•</span> 
-        <kbd class="bg-white/20 px-2 py-0.5 rounded text-white min-w-[24px] text-center">→</kbd> 
-        <span class="text-xs text-white">НАПРЕД</span>
+        <a href="javascript:nextDialog(dialogs, ${index})">
+          <kbd class="bg-white/20 px-2 py-0.5 rounded text-white min-w-[24px] text-center">→</kbd> 
+          <span class="text-xs text-white">НАПРЕД</span>
+        </a>
       </div>
       <div class="mt-2 text-[10px] opacity-50">
         НАТИСНИ <kbd class="border border-black/30 dark:border-white/30 px-1 rounded mx-1">ESC</kbd> ЗА ДА ЗАТВОРИШ
@@ -54,11 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   `;
 
-  // Inject markup into every dialog
-  dialogs.forEach((dialog, index) => {
     // Create a wrapper div to hold the hints
     const hintContainer = document.createElement("div");
-    hintContainer.classList.add( "p-2", "translate-y-[37vh]");
+    hintContainer.classList.add("p-2", "translate-y-[37vh]");
     hintContainer.innerHTML = hintsMarkup;
     dialog.appendChild(hintContainer);
 
@@ -66,16 +83,10 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") {
         e.preventDefault();
-        dialog.close();
-        // Calculate next index (loop back to start if at end)
-        const nextIndex = (index + 1) % dialogs.length;
-        dialogs[nextIndex].showModal();
+        nextDialog(dialogs, index);
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        dialog.close();
-        // Calculate prev index (loop to end if at start)
-        const prevIndex = (index - 1 + dialogs.length) % dialogs.length;
-        dialogs[prevIndex].showModal();
+        prevDialog(dialogs, index);
       }
     });
   });
